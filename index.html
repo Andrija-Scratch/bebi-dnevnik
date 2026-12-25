@@ -991,6 +991,105 @@
     .pin-error { min-height: 20px; margin: 0 0 8px; font-size: 0.78rem; font-weight: 700; color: var(--accent-danger); }
 
     @media print { .pin-overlay { display: none !important; } }
+/* =========================================================================
+   ZVEZDANI KUTAK: PILULA NA "DANAS" + MODAL + VREMENSKA KAPSULA
+   ========================================================================= */
+.star-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: inherit;
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.22s var(--ease-spring), background-color 0.22s var(--ease-calm);
+}
+
+.star-pill-btn:active { transform: scale(0.94); }
+
+.hero-card[data-sky="night"] .star-pill-btn {
+  background: rgba(232, 201, 138, 0.16);
+  border-color: rgba(232, 201, 138, 0.28);
+  color: #F4DFB0;
+}
+
+.astro-hero-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, var(--accent-1-soft), var(--accent-2-soft));
+  border: 1px solid var(--card-border);
+  margin-bottom: 12px;
+}
+
+.astro-moon-box {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: #1B2339;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 18px -8px rgba(27, 35, 57, 0.45);
+}
+
+.astro-quote-card {
+  padding: 14px 16px;
+  border-radius: 22px;
+  background: var(--card-bg);
+  border: 1.5px dashed var(--stitch-color);
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.astro-quote-text {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100;
+  font-size: 1.02rem;
+  line-height: 1.48;
+  color: var(--text-primary);
+}
+
+.capsule-item {
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(128, 110, 95, 0.06);
+  border: 1px solid var(--card-border);
+  margin-bottom: 8px;
+}
+
+.capsule-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.capsule-item-text {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+@media print {
+  .star-pill-btn { display: none !important; }
+}
+
   </style>
 </head>
 <body>
