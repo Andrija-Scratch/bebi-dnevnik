@@ -1,0 +1,26 @@
+{
+  "name": "Bebi Dnevnik — Nežno praćenje novorođenčeta",
+  "short_name": "Bebi Dnevnik",
+  "description": "Offline-first dnevnik za praćenje novorođenčeta na trostrukom hranjenju, pelena, težine i izveštaja za pedijatra.",
+  "lang": "sr-Latn",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF7F0",
+  "theme_color": "#FBF7F0",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='46' fill='%23FBF7F0'/%3E%3Ccircle cx='96' cy='96' r='68' fill='%23FAF0D4'/%3E%3Cpath d='M124 54a36 36 0 1 1-44 43 27 27 0 1 0 44-43z' fill='%23F2D492' stroke='%233E342E' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M52 138h78a20 20 0 0 0 3-39.8 29 29 0 0 0-56-8 21 21 0 0 0-25 47.8z' fill='%23FFFDF9' stroke='%238FA891' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='118' fill='%23FBF7F0'/%3E%3Ccircle cx='256' cy='256' r='186' fill='%23FAF0D4'/%3E%3Cpath d='M330 144a96 96 0 1 1-118 115 72 72 0 1 0 118-115z' fill='%23F2D492' stroke='%233E342E' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M138 368h208a54 54 0 0 0 8-106 78 78 0 0 0-150-22 56 56 0 0 0-66 128z' fill='%23FFFDF9' stroke='%238FA891' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
