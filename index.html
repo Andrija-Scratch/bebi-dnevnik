@@ -4093,7 +4093,7 @@ mountStarPillOnHero();
   observer.observe(document.body, { childList: true, subtree: true });
   hideNodes();
 })();
-/* Automatski popuni skrivena polja, uključi prekidač i učitaj prijavu */
+/* Automatski popuni skrivena Firebase polja, uključi prekidač i učitaj prijavu */
 (function autoEnableCloudToggle() {
   const DEFAULT_HOUSEHOLD = 'beba-2026';
   const DEFAULT_CONFIG_JSON = JSON.stringify({
@@ -4103,38 +4103,37 @@ mountStarPillOnHero();
     storageBucket: "bebin-dnevnik-74ef5.firebasestorage.app",
     messagingSenderId: "771156697241",
     appId: "1:771156697241:web:f6ce3d3a9807d50b345808"
-  }, null, 2);
+  });
 
   let done = false;
   const tryEnable = () => {
     if (done) return;
+    const ta = document.getElementById('cloudConfigJson');
     const cb = document.querySelector('.toggle-row input[type="checkbox"]');
     const btn = document.getElementById('btnSaveCloudCfg');
-    const ta = Array.from(document.querySelectorAll('textarea')).find((el) => {
-      const ph = (el.placeholder || '').toLowerCase();
-      const id = (el.id || '').toLowerCase();
-      return ph.includes('apikey') || ph.includes('json') || id.includes('firebase') || id.includes('config');
-    });
     const hh = Array.from(document.querySelectorAll('input')).find((el) => {
       if (el.type === 'email' || el.type === 'password' || el.type === 'checkbox') return false;
       const id = (el.id || '').toLowerCase();
-      const name = (el.name || '').toLowerCase();
       const ph = (el.placeholder || '').toLowerCase();
-      return id.includes('household') || name.includes('household') || ph.includes('household') || ph.includes('beba-');
+      return id.includes('household') || ph.includes('household') || ph.includes('beba-');
     });
+
+    if (!ta || !btn) return;
 
     if (hh && !hh.value.trim()) {
       hh.value = DEFAULT_HOUSEHOLD;
       hh.dispatchEvent(new Event('input', { bubbles: true }));
+      hh.dispatchEvent(new Event('change', { bubbles: true }));
     }
-    if (ta && !ta.value.trim()) {
+    if (!ta.value.trim()) {
       ta.value = DEFAULT_CONFIG_JSON;
       ta.dispatchEvent(new Event('input', { bubbles: true }));
+      ta.dispatchEvent(new Event('change', { bubbles: true }));
     }
     if (cb && !cb.checked) {
       cb.click();
     }
-    if (cb && cb.checked && ta && ta.value.trim() && btn) {
+    if (ta.value.trim() && (!cb || cb.checked)) {
       done = true;
       btn.click();
     }
@@ -4144,6 +4143,7 @@ mountStarPillOnHero();
   obs.observe(document.body, { childList: true, subtree: true });
   tryEnable();
 })();
+
 
 
     })();
