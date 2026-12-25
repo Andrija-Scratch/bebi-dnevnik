@@ -4044,38 +4044,47 @@ mountStarPillOnHero();
   if (typeof initFirebaseIfEnabled === 'function') initFirebaseIfEnabled();
 })();
 
-/* Sakriva tehnička Firebase polja (JSON, householdId, prekidač) da ostanu samo email i lozinka */
+/* Sakriva samo tehnička Firebase polja (JSON, householdId, prekidač), nikad email/lozinku */
 (function hideFirebaseTechFields() {
+  const safeHide = (el) => {
+    const group = el.closest('.field-group, .form-group, .switch-row, .toggle-row');
+    if (group && !group.querySelector('input[type="email"], input[type="password"]')) {
+      group.style.display = 'none';
+    } else {
+      el.style.display = 'none';
+      const lbl = el.id ? document.querySelector(`label[for="${el.id}"]`) : null;
+      if (lbl) lbl.style.display = 'none';
+    }
+  };
+
   const hideNodes = () => {
-    const settingsRoot = document.querySelector('#settingsContent, #viewSettings, .settings-section') || document.body;
+    const root = document.querySelector('#settingsContent, #viewSettings, .settings-section') || document.body;
 
     // 1. Sakrij textarea za firebaseConfig (JSON)
-    settingsRoot.querySelectorAll('textarea').forEach((ta) => {
+    root.querySelectorAll('textarea').forEach((ta) => {
       const ph = (ta.placeholder || '').toLowerCase();
       const id = (ta.id || '').toLowerCase();
       if (ph.includes('apikey') || ph.includes('json') || id.includes('firebase') || id.includes('config')) {
-        const group = ta.closest('.field-group, .form-group') || ta;
-        group.style.display = 'none';
+        safeHide(ta);
       }
     });
 
     // 2. Sakrij polje za householdId
-    settingsRoot.querySelectorAll('input').forEach((inp) => {
+    root.querySelectorAll('input').forEach((inp) => {
+      if (inp.type === 'email' || inp.type === 'password') return;
       const id = (inp.id || '').toLowerCase();
       const name = (inp.name || '').toLowerCase();
       const ph = (inp.placeholder || '').toLowerCase();
       if (id.includes('household') || name.includes('household') || ph.includes('household') || ph.includes('beba-')) {
-        const group = inp.closest('.field-group, .form-group') || inp;
-        group.style.display = 'none';
+        safeHide(inp);
       }
     });
 
     // 3. Sakrij prekidač "Uključi Firebase sinhronizaciju" i dugme "Sačuvaj konfiguraciju"
-    settingsRoot.querySelectorAll('label, button').forEach((el) => {
+    root.querySelectorAll('label, button').forEach((el) => {
       const txt = (el.textContent || '').trim().toLowerCase();
       if (txt.includes('uključi firebase') || txt.includes('sačuvaj konfiguraciju')) {
-        const row = el.closest('.field-group, .switch-row, .toggle-row') || el;
-        row.style.display = 'none';
+        safeHide(el);
       }
     });
   };
@@ -4084,6 +4093,7 @@ mountStarPillOnHero();
   observer.observe(document.body, { childList: true, subtree: true });
   hideNodes();
 })();
+
 
     })();
   </script>
