@@ -4042,6 +4042,47 @@ mountStarPillOnHero();
     if (typeof saveState === 'function') saveState();
     if (typeof initFirebaseIfEnabled === 'function') initFirebaseIfEnabled();
   }
+  /* Sakriva tehnička Firebase polja (JSON, householdId, prekidač) da ostanu samo email i lozinka */
+(function hideFirebaseTechFields() {
+  const hideNodes = () => {
+    const settingsRoot = document.querySelector('#settingsContent, #viewSettings, .settings-section') || document.body;
+
+    // 1. Sakrij textarea za firebaseConfig (JSON)
+    settingsRoot.querySelectorAll('textarea').forEach((ta) => {
+      const ph = (ta.placeholder || '').toLowerCase();
+      const id = (ta.id || '').toLowerCase();
+      if (ph.includes('apikey') || ph.includes('json') || id.includes('firebase') || id.includes('config')) {
+        const group = ta.closest('.field-group, .form-group') || ta;
+        group.style.display = 'none';
+      }
+    });
+
+    // 2. Sakrij polje za householdId
+    settingsRoot.querySelectorAll('input').forEach((inp) => {
+      const id = (inp.id || '').toLowerCase();
+      const name = (inp.name || '').toLowerCase();
+      const ph = (inp.placeholder || '').toLowerCase();
+      if (id.includes('household') || name.includes('household') || ph.includes('household') || ph.includes('beba-')) {
+        const group = inp.closest('.field-group, .form-group') || inp;
+        group.style.display = 'none';
+      }
+    });
+
+    // 3. Sakrij prekidač "Uključi Firebase sinhronizaciju" i dugme "Sačuvaj konfiguraciju"
+    settingsRoot.querySelectorAll('label, button').forEach((el) => {
+      const txt = (el.textContent || '').trim().toLowerCase();
+      if (txt.includes('uključi firebase') || txt.includes('sačuvaj konfiguraciju')) {
+        const row = el.closest('.field-group, .switch-row, .toggle-row') || el;
+        row.style.display = 'none';
+      }
+    });
+  };
+
+  const observer = new MutationObserver(hideNodes);
+  observer.observe(document.body, { childList: true, subtree: true });
+  hideNodes();
+})();
+
 })();
 
     })();
