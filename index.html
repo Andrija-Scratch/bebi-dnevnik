@@ -4035,14 +4035,16 @@ mountStarPillOnHero();
   };
 
   state.firebase = state.firebase || {};
-  if (!state.firebase.config) {
-    state.firebase.enabled = true;
-    state.firebase.householdId = DEFAULT_HOUSEHOLD;
+  state.firebase.enabled = true;
+  state.firebase.householdId = state.firebase.householdId || DEFAULT_HOUSEHOLD;
+  if (!state.firebase.config || !state.firebase.config.apiKey) {
     state.firebase.config = DEFAULT_CONFIG;
-    if (typeof saveState === 'function') saveState();
-    if (typeof initFirebaseIfEnabled === 'function') initFirebaseIfEnabled();
   }
-  /* Sakriva tehnička Firebase polja (JSON, householdId, prekidač) da ostanu samo email i lozinka */
+  if (typeof saveState === 'function') saveState();
+  if (typeof initFirebaseIfEnabled === 'function') initFirebaseIfEnabled();
+})();
+
+/* Sakriva tehnička Firebase polja (JSON, householdId, prekidač) da ostanu samo email i lozinka */
 (function hideFirebaseTechFields() {
   const hideNodes = () => {
     const settingsRoot = document.querySelector('#settingsContent, #viewSettings, .settings-section') || document.body;
@@ -4081,8 +4083,6 @@ mountStarPillOnHero();
   const observer = new MutationObserver(hideNodes);
   observer.observe(document.body, { childList: true, subtree: true });
   hideNodes();
-})();
-
 })();
 
     })();
