@@ -4022,6 +4022,27 @@ function openAstroCornerModal(prevQuoteIdx = -1) {
 
 ensureAstroState();
 mountStarPillOnHero();
+/* Podrazumevana Firebase konfiguracija za sve uređaje */
+(function applyDefaultFirebase() {
+  const DEFAULT_HOUSEHOLD = 'beba-2026';
+  const DEFAULT_CONFIG = {
+    apiKey: "AIzaSyCLIiKnINndQPY8ampUSkgp4bHsBjIw1OA",
+    authDomain: "bebin-dnevnik-74ef5.firebaseapp.com",
+    projectId: "bebin-dnevnik-74ef5",
+    storageBucket: "bebin-dnevnik-74ef5.firebasestorage.app",
+    messagingSenderId: "771156697241",
+    appId: "1:771156697241:web:f6ce3d3a9807d50b345808"
+  };
+
+  state.firebase = state.firebase || {};
+  if (!state.firebase.config) {
+    state.firebase.enabled = true;
+    state.firebase.householdId = DEFAULT_HOUSEHOLD;
+    state.firebase.config = DEFAULT_CONFIG;
+    if (typeof saveState === 'function') saveState();
+    if (typeof initFirebaseIfEnabled === 'function') initFirebaseIfEnabled();
+  }
+})();
 
     })();
   </script>
