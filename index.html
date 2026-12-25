@@ -4108,19 +4108,14 @@ mountStarPillOnHero();
   let done = false;
   const tryEnable = () => {
     if (done) return;
+    const hh = document.getElementById('cloudHouseholdId');
     const ta = document.getElementById('cloudConfigJson');
     const cb = document.querySelector('.toggle-row input[type="checkbox"]');
     const btn = document.getElementById('btnSaveCloudCfg');
-    const hh = Array.from(document.querySelectorAll('input')).find((el) => {
-      if (el.type === 'email' || el.type === 'password' || el.type === 'checkbox') return false;
-      const id = (el.id || '').toLowerCase();
-      const ph = (el.placeholder || '').toLowerCase();
-      return id.includes('household') || ph.includes('household') || ph.includes('beba-');
-    });
 
-    if (!ta || !btn) return;
+    if (!hh || !ta || !btn) return;
 
-    if (hh && !hh.value.trim()) {
+    if (!hh.value.trim()) {
       hh.value = DEFAULT_HOUSEHOLD;
       hh.dispatchEvent(new Event('input', { bubbles: true }));
       hh.dispatchEvent(new Event('change', { bubbles: true }));
@@ -4133,7 +4128,7 @@ mountStarPillOnHero();
     if (cb && !cb.checked) {
       cb.click();
     }
-    if (ta.value.trim() && (!cb || cb.checked)) {
+    if (hh.value.trim() && ta.value.trim() && (!cb || cb.checked)) {
       done = true;
       btn.click();
     }
