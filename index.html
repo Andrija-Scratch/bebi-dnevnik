@@ -3790,6 +3790,239 @@
 
       setInterval(() => { applyThemeAndMotion(); renderDanas(); evaluateAlarms(); }, 60000);
       setInterval(updateLiveTimersTick, 1000);
+   /* =========================================================================
+   ZVEZDANI KUTAK (FIKSNO: 14.12.2026. 07:23, BEOGRAD — DUPLI STRELAC)
+   ========================================================================= */
+const BABY_BIRTH_FIXED = {
+  dateLabel: '14.12.2026.',
+  timeLabel: '07:23',
+  city: 'Beograd',
+  sunSign: 'Strelac',
+  sunDeg: '22°15′',
+  ascSign: 'Strelac',
+  ascDeg: '24°18′',
+  element: 'Vatra',
+  moonPhaseName: 'Rastući srp',
+  moonAgeDays: '5. dan ciklusa (~26% osvetljenosti)'
+};
+
+const WARM_ASTRO_QUOTES = [
+  'Radoznalo malo srce već sada upija svet oko sebe kao najlepšu priču.',
+  'Svaki miran podoj i topao zagrljaj grade sigurnost koja će joj biti krila.',
+  'Danas je dobar dan za polako — tvoj glas joj je najomiljenija uspavanka.',
+  'Malena dupli Strelac voli toplinu, svetlost i nežan ritam bez žurbe.',
+  'U svakom njenom protezanju krije se ogromna volja za životom i osmehom.',
+  'Dok ti brineš o satima i mililitrima, ona oseća samo jedno: da je beskrajno voljena.',
+  'Kontakt koža na kožu danas će umiriti i bebu i mamine misli.',
+  'Najveća čarolija prvih nedelja su sitni pokreti, uzdasi i miris bebice.',
+  'Svakim novim danom postaje snažnija — a vi zajedno sve sigurniji.',
+  'Nežnost ne zna za savršen raspored; dovoljna si baš ovakva kakva jesi.',
+  'Mesečeva faza njenog rođenja simbolizuje nove početke i tiho, lepo napredovanje.',
+  'Danas joj je najvažniji miran zagrljaj — sve ostalo može malo da sačeka.',
+  'Njeni mali obrazi i radoznao pogled već sada unose toplinu u celu kuću.',
+  'Uspavanke izgovorene tiho na uvo ostaju u srcu mnogo duže nego što mislimo.',
+  'Svaki korak, pa i najmanji, vodi ka prvom velikom osmehu.',
+  'Dva Strelca u horoskopu nose vedru energiju — vaše dete je pravi mali zrak sunca.'
+];
+
+const ZODIAC_RANGES = [
+  { name: 'Jarac', el: 'Zemlja', check: (m, d) => (m === 12 && d >= 22) || (m === 1 && d <= 19) },
+  { name: 'Vodolija', el: 'Vazduh', check: (m, d) => (m === 1 && d >= 20) || (m === 2 && d <= 18) },
+  { name: 'Ribe', el: 'Voda', check: (m, d) => (m === 2 && d >= 19) || (m === 3 && d <= 20) },
+  { name: 'Ovan', el: 'Vatra', check: (m, d) => (m === 3 && d >= 21) || (m === 4 && d <= 19) },
+  { name: 'Bik', el: 'Zemlja', check: (m, d) => (m === 4 && d >= 20) || (m === 5 && d <= 20) },
+  { name: 'Blizanci', el: 'Vazduh', check: (m, d) => (m === 5 && d >= 21) || (m === 6 && d <= 20) },
+  { name: 'Rak', el: 'Voda', check: (m, d) => (m === 6 && d >= 21) || (m === 7 && d <= 22) },
+  { name: 'Lav', el: 'Vatra', check: (m, d) => (m === 7 && d >= 23) || (m === 8 && d <= 22) },
+  { name: 'Devica', el: 'Zemlja', check: (m, d) => (m === 8 && d >= 23) || (m === 9 && d <= 22) },
+  { name: 'Vaga', el: 'Vazduh', check: (m, d) => (m === 9 && d >= 23) || (m === 10 && d <= 22) },
+  { name: 'Škorpija', el: 'Voda', check: (m, d) => (m === 10 && d >= 23) || (m === 11 && d <= 21) },
+  { name: 'Strelac', el: 'Vatra', check: (m, d) => (m === 11 && d >= 22) || (m === 12 && d <= 21) }
+];
+
+function getZodiacFromIsoDate(isoDate) {
+  if (!isoDate) return null;
+  const parts = isoDate.split('-');
+  if (parts.length < 3) return null;
+  const m = Number(parts[1]);
+  const d = Number(parts[2]);
+  return ZODIAC_RANGES.find((z) => z.check(m, d)) || null;
+}
+
+function getFamilyComboSentence(parentEl, roleLabel) {
+  if (parentEl === 'Vatra') return `${roleLabel} (Vatra) + beba (Vatra): puno osmeha, topline i živahne energije.`;
+  if (parentEl === 'Zemlja') return `${roleLabel} (Zemlja) + beba (Vatra): vi donosite mir i sigurnu luku, ona donosi iskricu vedrine.`;
+  if (parentEl === 'Vazduh') return `${roleLabel} (Vazduh) + beba (Vatra): pričljiva, radoznala ekipa puna lepih ideja i igre.`;
+  return `${roleLabel} (Voda) + beba (Vatra): divan balans nežnosti, empatije i tople bliskosti.`;
+}
+
+function ensureAstroState() {
+  state.astro = {
+    mamaBirth: '',
+    tataBirth: '',
+    capsules: [],
+    ...(state.astro || {})
+  };
+  // Zaključaj datum rođenja bebe za automatsko računanje dana života
+  if (!state.profile.datumVremeRodjenja) {
+    state.profile.datumVremeRodjenja = '2026-12-14T07:23';
+    saveState();
+  }
+}
+
+function pickRandomQuote(excludeIdx) {
+  if (WARM_ASTRO_QUOTES.length <= 1) return { idx: 0, text: WARM_ASTRO_QUOTES[0] };
+  let idx = Math.floor(Math.random() * WARM_ASTRO_QUOTES.length);
+  if (idx === excludeIdx) idx = (idx + 1) % WARM_ASTRO_QUOTES.length;
+  return { idx, text: WARM_ASTRO_QUOTES[idx] };
+}
+
+function buildWaxingCrescentSvg() {
+  return `
+    <svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true">
+      <circle cx="32" cy="32" r="22" fill="#2A3554" />
+      <path d="M32 10 A22 22 0 1 1 32 54 A13 22 0 1 0 32 10 Z" fill="#F2D79B" />
+      <circle cx="18" cy="18" r="1.5" fill="#FFF5E0" opacity="0.85" />
+      <circle cx="48" cy="16" r="1.2" fill="#FFF5E0" opacity="0.7" />
+      <circle cx="14" cy="44" r="1.1" fill="#F4DFB0" opacity="0.75" />
+    </svg>
+  `;
+}
+
+function mountStarPillOnHero() {
+  const dayPill = document.getElementById('heroDayPill');
+  if (!dayPill || document.getElementById('btnOpenAstroCorner')) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'btnOpenAstroCorner';
+  btn.className = 'star-pill-btn';
+  btn.setAttribute('aria-label', 'Otvori Zvezdani kutak');
+  btn.textContent = '✦ Strelac / Strelac';
+  dayPill.insertAdjacentElement('afterend', btn);
+  btn.addEventListener('click', () => openAstroCornerModal());
+}
+
+function openAstroCornerModal(prevQuoteIdx = -1) {
+  ensureAstroState();
+  const q = pickRandomQuote(prevQuoteIdx);
+  const mamaZ = getZodiacFromIsoDate(state.astro.mamaBirth);
+  const tataZ = getZodiacFromIsoDate(state.astro.tataBirth);
+  const capsules = (state.astro.capsules || []).filter((c) => !c.deleted).sort((a, b) => b.timestamp - a.timestamp);
+
+  const familyHtml = (mamaZ || tataZ) ? `
+    <div style="margin-top:8px; font-size:0.82rem; line-height:1.48;">
+      ${mamaZ ? `<p style="margin:4px 0"><strong>Mama (${escapeHtml(mamaZ.name)}):</strong> ${escapeHtml(getFamilyComboSentence(mamaZ.el, 'Mama'))}</p>` : ''}
+      ${tataZ ? `<p style="margin:4px 0"><strong>Tata (${escapeHtml(tataZ.name)}):</strong> ${escapeHtml(getFamilyComboSentence(tataZ.el, 'Tata'))}</p>` : ''}
+    </div>
+  ` : `<p class="metric-note" style="margin:6px 0 0">Unesi datum rođenja mame i/ili tate da vidiš vašu porodičnu kombinaciju.</p>`;
+
+  const capsulesHtml = capsules.length
+    ? capsules.map((c) => `
+        <div class="capsule-item">
+          <div class="capsule-item-head tabular">
+            <span>${formatDate(c.timestamp)} · ${formatTime(c.timestamp)}</span>
+            <button type="button" class="q-del-btn" data-del-capsule="${escapeHtml(c.id)}" aria-label="Obriši uspomenu">✕</button>
+          </div>
+          <p class="capsule-item-text">${escapeHtml(c.text)}</p>
+        </div>
+      `).join('')
+    : `<p class="metric-note" style="margin:4px 0 0">Još nema zapisanih uspomena. Zapiši neku slatku sitnicu od danas.</p>`;
+
+  openSheet('Zvezdani kutak ✦', `
+    <div class="astro-hero-row">
+      <div class="astro-moon-box">${buildWaxingCrescentSvg()}</div>
+      <div>
+        <div class="display-font" style="font-size:1.18rem;font-weight:600">Znak & podznak: Strelac</div>
+        <div class="metric-note" style="margin:2px 0">Dupli Strelac (${BABY_BIRTH_FIXED.sunDeg} / podznak ${BABY_BIRTH_FIXED.ascDeg}) · Element: ${BABY_BIRTH_FIXED.element}</div>
+        <div class="metric-note" style="margin:2px 0">${BABY_BIRTH_FIXED.dateLabel} u ${BABY_BIRTH_FIXED.timeLabel}, ${BABY_BIRTH_FIXED.city}</div>
+        <div class="metric-note" style="margin:2px 0">Mesec na rođenju: <strong>${BABY_BIRTH_FIXED.moonPhaseName}</strong> (${BABY_BIRTH_FIXED.moonAgeDays})</div>
+      </div>
+    </div>
+
+    <div class="astro-quote-card">
+      <p class="astro-quote-text" id="astroQuoteText">„${escapeHtml(q.text)}”</p>
+      <button type="button" class="chip-btn active" id="btnNextAstroQuote">Nova topla poruka</button>
+    </div>
+
+    <div class="settings-section">
+      <h3 class="settings-section-title">Porodična kombinacija</h3>
+      <div class="two-col field-group" style="margin-bottom:6px">
+        <div>
+          <label class="field-label" for="astroMamaBirth">Rođendan mame</label>
+          <input type="date" class="text-input tabular" id="astroMamaBirth" value="${escapeHtml(state.astro.mamaBirth || '')}" />
+        </div>
+        <div>
+          <label class="field-label" for="astroTataBirth">Rođendan tate</label>
+          <input type="date" class="text-input tabular" id="astroTataBirth" value="${escapeHtml(state.astro.tataBirth || '')}" />
+        </div>
+      </div>
+      ${familyHtml}
+    </div>
+
+    <div class="settings-section">
+      <h3 class="settings-section-title">Vremenska kapsula (Uspomena dana)</h3>
+      <div style="display:flex; gap:8px; margin-bottom:10px;">
+        <input type="text" class="text-input" id="newCapsuleInput" placeholder="Npr. prvi put se glasno protegnula..." />
+        <button type="button" class="btn-soft primary" id="btnAddCapsule" style="flex-shrink:0">Sačuvaj</button>
+      </div>
+      ${capsulesHtml}
+    </div>
+  `);
+
+  document.getElementById('btnNextAstroQuote').addEventListener('click', () => {
+    openAstroCornerModal(q.idx);
+  });
+
+  document.getElementById('astroMamaBirth').addEventListener('change', (e) => {
+    state.astro.mamaBirth = e.target.value;
+    saveState();
+    openAstroCornerModal(q.idx);
+  });
+
+  document.getElementById('astroTataBirth').addEventListener('change', (e) => {
+    state.astro.tataBirth = e.target.value;
+    saveState();
+    openAstroCornerModal(q.idx);
+  });
+
+  const saveCap = () => {
+    const inp = document.getElementById('newCapsuleInput');
+    const txt = inp ? inp.value.trim() : '';
+    if (!txt) return;
+    state.astro.capsules = state.astro.capsules || [];
+    state.astro.capsules.push({
+      id: uid('cap'),
+      text: txt,
+      timestamp: Date.now(),
+      updatedAt: Date.now(),
+      deleted: false
+    });
+    saveState();
+    showToast('Uspomena sačuvana u vremenskoj kapsuli');
+    openAstroCornerModal(q.idx);
+  };
+  document.getElementById('btnAddCapsule').addEventListener('click', saveCap);
+  document.getElementById('newCapsuleInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') saveCap();
+  });
+
+  document.querySelectorAll('[data-del-capsule]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cid = btn.getAttribute('data-del-capsule');
+      const rec = (state.astro.capsules || []).find((c) => c.id === cid);
+      if (rec) {
+        rec.deleted = true;
+        rec.updatedAt = Date.now();
+        saveState();
+        openAstroCornerModal(q.idx);
+      }
+    });
+  });
+}
+
+ensureAstroState();
+mountStarPillOnHero();
+
     })();
   </script>
 </body>
