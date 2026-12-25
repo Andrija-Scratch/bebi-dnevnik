@@ -4093,7 +4093,25 @@ mountStarPillOnHero();
   observer.observe(document.body, { childList: true, subtree: true });
   hideNodes();
 })();
-
+/* Automatski uključi prekidač i učitaj prijavu ako je isključen */
+(function autoEnableCloudToggle() {
+  let done = false;
+  const tryEnable = () => {
+    if (done) return;
+    const cb = document.querySelector('.toggle-row input[type="checkbox"]');
+    const btn = document.getElementById('btnSaveCloudCfg');
+    if (cb && !cb.checked) {
+      cb.click();
+    }
+    if (cb && cb.checked && btn) {
+      done = true;
+      btn.click();
+    }
+  };
+  const obs = new MutationObserver(tryEnable);
+  obs.observe(document.body, { childList: true, subtree: true });
+  tryEnable();
+})();
 
     })();
   </script>
